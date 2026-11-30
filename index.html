@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f4ef">
-  <meta name="description" content="Retrouvez facilement les appareils et documents de votre maison.">
+  <meta name="description" content="Votre inventaire domestique, toujours à portée de main.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Maison">
-  <title>Maison — Mon inventaire</title>
+  <meta name="apple-mobile-web-app-title" content="Inventaire">
+  <title>Inventaire domestique</title>
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon.svg">
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="manifest" id="app-manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./i18n.js" defer></script>
   <script src="./vendor/supabase.js" defer></script>
   <script src="./supabase-config.js" defer></script>
   <script src="./app.js" defer></script>
@@ -20,7 +21,7 @@
 <body>
   <section class="auth-gate" id="auth-gate" aria-labelledby="auth-title">
     <div class="auth-card">
-      <a class="wordmark" href="#" aria-label="Maison"><span class="mark">m.</span><span>maison<span class="wordmark-dot">.</span></span></a>
+      <div class="auth-brand-row"><a class="wordmark" href="#" aria-label="Inventaire domestique, accueil"><img src="./icons/icon.svg" width="34" height="34" alt=""><span>Inventaire<br>domestique<span class="wordmark-dot">.</span></span></a><label class="language-picker"><span class="sr-only">Langue</span><select data-language-select aria-label="Langue"><option value="fr">Français</option><option value="es-ES">Español (España)</option></select></label></div>
       <p class="eyebrow">VOTRE MAISON, BIEN DOCUMENTÉE</p>
       <h1 id="auth-title">Connexion privée</h1>
       <p>Connectez-vous avec un compte autorisé pour accéder à l’inventaire partagé.</p>
@@ -35,15 +36,15 @@
   </section>
   <div class="app-shell" id="app-shell" hidden>
     <header class="topbar">
-      <a class="wordmark" href="#accueil" aria-label="Maison, accueil"><span class="mark">m.</span><span>maison<span class="wordmark-dot">.</span></span></a>
-      <div class="account-control"><span id="account-name" class="account-name"></span><button class="avatar" id="sign-out" type="button" aria-label="Se déconnecter">M</button></div>
+      <a class="wordmark" href="#accueil" aria-label="Inventaire domestique, accueil"><img src="./icons/icon.svg" width="34" height="34" alt=""><span>Inventaire<br>domestique<span class="wordmark-dot">.</span></span></a>
+      <div class="header-actions"><label class="language-picker"><span class="sr-only">Langue</span><select data-language-select aria-label="Langue"><option value="fr">Français</option><option value="es-ES">Español (España)</option></select></label><div class="account-control"><span id="account-name" class="account-name"></span><button class="avatar" id="sign-out" type="button" aria-label="Se déconnecter">M</button></div></div>
     </header>
     <main>
       <section class="hero" id="accueil">
         <p class="eyebrow">VOTRE MAISON, BIEN DOCUMENTÉE</p>
         <h1>Tout est<br><em>à sa place.</em></h1>
         <p class="hero-copy">Vos appareils et leurs modes d’emploi, toujours à portée de main.</p>
-        <div class="hero-stats"><span class="stat-number" id="item-count">4</span><span>appareils<br>dans votre maison</span><span class="stat-divider"></span><span class="stat-room">3 pièces</span></div>
+        <div class="hero-stats"><span class="stat-number" id="item-count">0</span><span>appareils<br>dans votre maison</span><span class="stat-divider"></span><span class="stat-room" id="room-count">3 espaces</span></div>
       </section>
       <div class="sync-banner" id="sync-banner"><span class="sync-dot"></span><span><b id="sync-label">Accès autorisé</b><small id="sync-detail">Connexion à l’inventaire…</small></span><span class="sync-check" id="sync-indicator">…</span></div>
       <section class="conflict-notice" id="conflict-notice" hidden aria-labelledby="conflict-title">
@@ -71,9 +72,9 @@
       <section class="room-section" aria-labelledby="rooms-heading">
         <div class="section-top room-heading"><div><p class="eyebrow">NAVIGUER AUTREMENT</p><h2 id="rooms-heading">Par pièce</h2></div><span class="tiny-note">3 espaces</span></div>
         <div class="room-grid">
-          <button class="room-tile kitchen" data-room-shortcut="Cuisine" type="button"><span class="room-icon">⌂</span><span><b>Cuisine</b><small>2 appareils</small></span><span class="room-arrow">↗</span></button>
-          <button class="room-tile living" data-room-shortcut="Salon" type="button"><span class="room-icon">⌂</span><span><b>Salon</b><small>1 appareil</small></span><span class="room-arrow">↗</span></button>
-          <button class="room-tile laundry" data-room-shortcut="Buanderie" type="button"><span class="room-icon">⌂</span><span><b>Buanderie</b><small>1 appareil</small></span><span class="room-arrow">↗</span></button>
+          <button class="room-tile kitchen" data-room-shortcut="Cuisine" type="button"><span class="room-icon">⌂</span><span><b>Cuisine</b><small data-room-count="Cuisine">0 appareils</small></span><span class="room-arrow">↗</span></button>
+          <button class="room-tile living" data-room-shortcut="Salon" type="button"><span class="room-icon">⌂</span><span><b>Salon</b><small data-room-count="Salon">0 appareil</small></span><span class="room-arrow">↗</span></button>
+          <button class="room-tile laundry" data-room-shortcut="Buanderie" type="button"><span class="room-icon">⌂</span><span><b>Buanderie</b><small data-room-count="Buanderie">0 appareil</small></span><span class="room-arrow">↗</span></button>
         </div>
       </section>
       <section class="documents-section" id="documents" aria-labelledby="documents-heading">

@@ -1,6 +1,6 @@
-# Maison — inventaire domestique
+# Inventaire domestique
 
-Maquette mobile de DomesticInventory : inventaire en cartes, navigation par pièce, fiche d’appareil et accès rapide au mode d’emploi. Le repère de garantie est calculé depuis la date de fin saisie ; la fiche reprend cette date complète.
+Application web mobile bilingue français / espagnol d’Espagne pour l’inventaire domestique : appareils en cartes, navigation par pièce, fiche détaillée, garantie et accès aux documents. Le sélecteur de langue est disponible avant et après connexion ; le choix est conservé sur chaque appareil.
 
 ## Aperçu
 

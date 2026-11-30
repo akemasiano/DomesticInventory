@@ -1,9 +1,9 @@
 "use strict";
 
-const CACHE_NAME = 'domestic-inventory-v1';
+const CACHE_NAME = 'domestic-inventory-v2';
 const APP_FILES = [
-  './', './index.html', './styles.css', './app.js', './supabase-config.js',
-  './vendor/supabase.js', './manifest.webmanifest', './icons/icon.svg'
+  './', './index.html', './styles.css', './app.js', './i18n.js', './supabase-config.js',
+  './vendor/supabase.js', './manifest.webmanifest', './manifest.es.webmanifest', './icons/icon.svg'
 ];
 
 self.addEventListener('install', event => {

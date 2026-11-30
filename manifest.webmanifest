@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Maison — Mon inventaire",
-  "short_name": "Maison",
-  "description": "Les appareils et documents de votre maison, toujours à portée de main.",
+  "name": "Inventaire domestique",
+  "short_name": "Inventaire",
+  "description": "Votre inventaire domestique, toujours à portée de main.",
   "lang": "fr-FR",
   "start_url": "./",
   "scope": "./",

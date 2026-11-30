@@ -450,7 +450,6 @@ function openDeviceForm(device = null) {
 }
 document.querySelector('#add-item').addEventListener('click', () => openDeviceForm());
 document.querySelector('#nav-add').addEventListener('click', () => openDeviceForm());
-document.querySelector('#close-device').addEventListener('click', () => deviceDialog.close());
 list.addEventListener('click', event => {
   const open = event.target.closest('[data-open]');
   if (!open) return;
